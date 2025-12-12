@@ -19,6 +19,7 @@ runner:
   mini_epochs: 20
   save_interval: 100
   use_wandb: true
+  wandb_group: null
 
 viewer:
   pos: [3., -3., 2.]
@@ -31,6 +32,7 @@ algorithm:
   learning_rate: 2.5e-4
   gamma: 0.995
   lam: 0.95
+  clip_ratio: 0.2
   bound_coef: 1.0
   entropy_coef: -0.01
   symmetric_coef: 10.
@@ -162,22 +164,24 @@ randomization:
     range: [0., 0.05]
     operation: "additive"
     distribution: "gaussian"
+  # Start near nominal to let balance emerge before disturbances.
   init_base_pos_xy:
-    range: [-1., 1.]
+    range: [-0.05, 0.05]
     operation: "additive"
     distribution: "uniform"
   init_base_lin_vel_xy:
-    range: [0., 0.1]
+    range: [0., 0.05]
     operation: "additive"
     distribution: "gaussian"
-  push_interval_s: 5.
-  push_duration_s: 1.
+  # Delay/remove pushes until the policy can stand.
+  push_interval_s: 1000000000.0
+  push_duration_s: 0.
   push_force:
-    range: [0., 5.]
+    range: [0., 0.]
     operation: "additive"
     distribution: "gaussian"
   push_torque:
-    range: [0., 1.]
+    range: [0., 0.]
     operation: "additive"
     distribution: "gaussian"
   base_com:
@@ -211,12 +215,13 @@ randomization:
 
 rewards:
   scales:
-    survival: 0.2
+    # Give stronger early signal to stay upright long enough to approach the ball.
+    survival: 1.0
     ball_approach: 2.0
     kick_velocity: 10.0  # Increased because we reward actual ball velocity
     goal_align: 1.5
     feet_clearance: 0.3
-    base_height: -6.0
+    base_height: -5.0
     orientation: -2.0
     torques: -1.e-4
     action_rate: -0.2
@@ -227,6 +232,7 @@ rewards:
   terminate_vel: 50.
   terminate_contacts_on: []
   penalize_contacts_on: ["Trunk", "H1", "H2", "AL", "AR", "Waist", "Hip", "Shank", "Ankle"]
-  only_positive_rewards: true
+  # Allow negative terms so falls penalize the agent and provide gradient.
+  only_positive_rewards: false
   tracking_sigma: 0.25
   base_height_target: 0.68

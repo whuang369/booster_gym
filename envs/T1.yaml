@@ -19,6 +19,7 @@ runner:
   mini_epochs: 20
   save_interval: 100
   use_wandb: true
+  wandb_group: null
 
 viewer:
   pos: [3., -3., 2.]  # [m]
@@ -31,6 +32,7 @@ algorithm:
   learning_rate: 1.e-5
   gamma: 0.995
   lam: 0.95
+  clip_ratio: 0.2
   bound_coef: 1.0
   entropy_coef: -0.01
   symmetric_coef: 10.
