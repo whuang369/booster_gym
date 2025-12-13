@@ -2,7 +2,7 @@
 
 ## How to run this repo as a submission job on chtc
 
-1. Replace `YOUR_USER_NAME` with your chtc user name, and run `./transfer_to_chtc.sh`;
+1. Replace `YOUR_USER_NAME` with your chtc user name, and run `./transfer_to_chtc.sh` to upload this repo to staging;
 2. Download `IsaacGym_Preview_4_Package.tar.gz` from nvidia website and upload it into your staging directory;
 3. Login to chtc, and clone this repo to your chtc access point;
 4. `cd` into `chtc`, and create a `commands` directory inside `chtc`;
@@ -14,10 +14,11 @@
 ## How to install this repo on any supporting device
 
 1. Check if your device satisfy the requirements in original readme;
-2. Clone this repo to local;
-3. Copy and paste `job.sh` before line 33 into `install.sh`. Update everything as running on chtc;
-4. Run `source install.sh`;
-5. Good to go!
+2. Replace `YOUR_USER_NAME` with your chtc user name, and run `./transfer_to_chtc.sh` to transfer this repo to `/staging`;
+3. Download `IsaacGym_Preview_4_Package.tar.gz` from nvidia website and upload it into your staging directory;
+4. Copy and paste `job.sh` before line 33 into `install.sh`. Update everything as running on chtc;
+5. Run `source install.sh`;
+6. Good to go!
 
 # Original README: Booster Gym
 
