@@ -7,18 +7,45 @@
 1. Replace `YOUR_USER_NAME` with your chtc user name, and run `./transfer_to_chtc.sh` to upload this repo to staging;
 2. Download `IsaacGym_Preview_4_Package.tar.gz` from nvidia website and upload it into your staging directory;
 3. Login to chtc, and clone this repo to your chtc access point;
-4. `cd` into `chtc`, and create a `commands` directory inside `chtc`;
+4. `cd` into `booster_gym/chtc`, and create a `commands` directory inside `chtc`;
 5. Replace `YOUR_WANDB_API_KEY` inside `job_configs/job.sh` with your wandb key, and `USER_NAME` with your chtc username;
-6. In `commands`, add an one line command that you want to use to test the job. For example, `python train.py --task HumanoidKick --max_iterations 2500 --wandb_group Baseline`;
+6. In `commands`, add one line commands that you want to use to test the job. For example, save `job_0.sh` with content `python train.py --task HumanoidKick --max_iterations 2500 --wandb_group Baseline`;
 7. Update the `USER_NAME` inside `submit.sh`;
-8. Run `submit.sh YOUR_COMMAND_FILE_NAME.sh NUM_OF_SEEDS JOB_LENGTH`.
+8. Run `submit.sh YOUR_COMMAND_FILE_NAME.sh NUM_OF_SEEDS JOB_LENGTH`. For example, `submit.sh job_0.sh 3 short`;
 
-## How to install this repo on any supporting device
+## How to install this repo on any supporting device (e.g. CHTC interactive job)
 
 1. Check if your device satisfy the requirements in original readme;
-2. Replace `YOUR_USER_NAME` with your chtc user name, and run `./transfer_to_chtc.sh` to transfer this repo to `/staging`;
-3. Download `IsaacGym_Preview_4_Package.tar.gz` from nvidia website and upload it into your staging directory;
-4. Copy and paste `job.sh` before line 33 into `install.sh`. Update everything as running on chtc;
+2. Clone this repo to the device and `cd` into `booster_gym` directory;
+3. Download `IsaacGym_Preview_4_Package.tar.gz` from nvidia website and save it into `booster_gym/`;
+4. Create `install.sh` with following content, and replace `USER_NAME` and `YOUR_WANDB_API_KEY` accordingly:
+```
+#!/bin/bash
+
+mkdir miniconda3
+wget https://repo.anaconda.com/miniconda/Miniconda3-py310_24.5.0-0-Linux-x86_64.sh -O miniconda3/miniconda.sh
+bash miniconda3/miniconda.sh -b -u -p miniconda3
+
+source miniconda3/bin/activate
+conda create -y -n py38env python=3.8
+conda activate py38env
+find $CONDA_PREFIX -name "libpython3.8.so.1.0"
+export LD_LIBRARY_PATH=$CONDA_PREFIX/lib:$LD_LIBRARY_PATH
+
+conda create --name booster_gym python=3.8 -y
+conda activate booster_gym
+
+conda install numpy=1.21.6 pytorch=2.0 pytorch-cuda=11.8 -c pytorch -c nvidia -y
+
+tar -zxvf IsaacGym_Preview_4_Package.tar.gz
+cd isaacgym/python
+pip install -e .
+cd ../..
+
+pip install -r requirements.txt
+
+wandb login YOUR_WANDB_API_KEY
+```
 5. Run `source install.sh`;
 6. Good to go!
 
