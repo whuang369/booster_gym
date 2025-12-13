@@ -1,5 +1,7 @@
 # COMP SCI 839 Final Project
 
+**As there are some bugs inside task `HumanoidKickWithBall`, please only use `HumanoidKick` task. Thank you!**
+
 ## How to run this repo as a submission job on chtc
 
 1. Replace `YOUR_USER_NAME` with your chtc user name, and run `./transfer_to_chtc.sh` to upload this repo to staging;
