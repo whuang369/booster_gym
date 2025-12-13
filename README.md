@@ -1,4 +1,25 @@
-# Booster Gym
+# COMP SCI 839 Final Project
+
+## How to run this repo as a submission job on chtc
+
+1. Replace `YOUR_USER_NAME` with your chtc user name, and run `./transfer_to_chtc.sh`;
+2. Download `IsaacGym_Preview_4_Package.tar.gz` from nvidia website and upload it into your staging directory;
+3. Login to chtc, and clone this repo to your chtc access point;
+4. `cd` into `chtc`, and create a `commands` directory inside `chtc`;
+5. Replace `YOUR_WANDB_API_KEY` inside `job_configs/job.sh` with your wandb key, and `USER_NAME` with your chtc username;
+6. In `commands`, add an one line command that you want to use to test the job. For example, `python train.py --task HumanoidKick --max_iterations 2500 --wandb_group Baseline`;
+7. Update the `USER_NAME` inside `submit.sh`;
+8. Run `submit.sh YOUR_COMMAND_FILE_NAME.sh NUM_OF_SEEDS JOB_LENGTH`.
+
+## How to install this repo on any supporting device
+
+1. Check if your device satisfy the requirements in original readme;
+2. Clone this repo to local;
+3. Copy and paste `job.sh` before line 33 into `install.sh`. Update everything as running on chtc;
+4. Run `source install.sh`;
+5. Good to go!
+
+# Original README: Booster Gym
 
 Booster Gym is a reinforcement learning (RL) framework designed for humanoid robot locomotion developed by [Booster Robotics](https://boosterobotics.com/).
 

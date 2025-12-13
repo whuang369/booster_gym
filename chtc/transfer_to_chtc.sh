@@ -10,5 +10,5 @@ tar --exclude="chtc" \
     --exclude=".idea" \
     -czvf ${f}.tar.gz $f
 
-scp ${f}.tar.gz whuang369@ap2001.chtc.wisc.edu:/staging/whuang369
+scp ${f}.tar.gz YOUR_USERNAME@ap2001.chtc.wisc.edu:/staging/YOUR_USERNAME
 rm ${f}.tar.gz

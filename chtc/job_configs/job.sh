@@ -22,7 +22,7 @@ conda activate booster_gym
 
 conda install numpy=1.21.6 pytorch=2.0 pytorch-cuda=11.8 -c pytorch -c nvidia -y
 
-cp /staging/whuang369/IsaacGym_Preview_4_Package.tar.gz .
+cp /staging/${USER_NAME}/IsaacGym_Preview_4_Package.tar.gz .
 tar -zxvf IsaacGym_Preview_4_Package.tar.gz
 cd isaacgym/python
 pip install -e .
@@ -30,7 +30,7 @@ cd ../..
 
 pip install -r requirements.txt
 
-wandb login d0dbec0b8f79cdb57ef36ae46bb16a336954b2ca
+wandb login YOUR_WANDB_API_KEY
 
 pid=$1  # ranges from 0 to num_commands*num_jobs-1
 step=$2 # ranges from 0 to num_jobs-1
