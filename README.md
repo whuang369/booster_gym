@@ -2,7 +2,7 @@
 
 **As there are some bugs inside task `HumanoidKickWithBall`, please only use `HumanoidKick` task. Thank you!**
 
-## How to run this repo as a submission job on chtc
+## How to submit this repo as a job on chtc
 
 1. Replace `YOUR_USER_NAME` with your chtc user name, and run `./transfer_to_chtc.sh` to upload this repo to staging;
 2. Download `IsaacGym_Preview_4_Package.tar.gz` from nvidia website and upload it into your staging directory;
@@ -18,7 +18,7 @@
 1. Check if your device satisfy the requirements in original readme;
 2. Clone this repo to the device and `cd` into `booster_gym` directory;
 3. Download `IsaacGym_Preview_4_Package.tar.gz` from nvidia website and save it into `booster_gym/`;
-4. Create `install.sh` with following content, and replace `USER_NAME` and `YOUR_WANDB_API_KEY` accordingly:
+4. Create `install.sh` with following content, and replace `YOUR_WANDB_API_KEY` accordingly:
 ```
 #!/bin/bash
 
@@ -48,6 +48,21 @@ wandb login YOUR_WANDB_API_KEY
 ```
 5. Run `source install.sh`;
 6. Good to go!
+
+## How to specify training hyperparameters by commandline arguments
+
+The basic command is:
+```commandline
+python train.py --task HumanoidKick --max_iterations 2500 --wandb_group Baseline
+```
+This means train on task `HumanoidKick` with total number of `2500` iterations, and save result into `Baseline` group in wandb.
+
+You can also add some arguments to do ablation/sensitivity trainings:
+
+1. `--remove_orientation_penalty`: Remove orientation penalty;
+2. `--remove_survival_penalty`: Remove survival penalty;
+3. `--ppo_clip_ratio x`: Specify PPO clip ratio as `x`;
+4. `--entropy_coef y`: Specify entropy coefficient as `y`.
 
 # Original README: Booster Gym
 
